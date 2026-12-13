@@ -88,6 +88,32 @@
 
   footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
   footer a{color:#BFE3CE;text-decoration:none;border-bottom:1px solid rgba(191,227,206,.35);padding-bottom:1px}
+
+  .steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+  .steps li{position:relative;padding:0 40px 14px 0;font-size:14px;color:#D3E3D9;counter-increment:s}
+  .steps li:before{content:counter(s);position:absolute;right:0;top:1px;width:26px;height:26px;border-radius:9px;
+    background:rgba(143,227,184,.14);color:var(--mint);font-size:13px;font-weight:800;text-align:center;line-height:26px}
+  .steps li:last-child{padding-bottom:0}
+  .steps b{color:#fff}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+  details[open]{background:rgba(255,255,255,.075)}
+  summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:700;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"";flex:0 0 auto;width:8px;height:8px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);
+    transform:rotate(-45deg);transition:transform .15s ease;margin-left:2px}
+  details[open] summary:after{transform:rotate(135deg)}
+  .body{padding:0 16px 16px;font-size:13.5px;color:#C9DCD0;line-height:1.8}
+  .body p{margin-bottom:8px}
+  .body ul{margin:0 18px 8px 0;padding:0}
+  .body li{margin-bottom:5px}
+  .body b{color:#fff}
+  .body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:rgba(0,0,0,.35);
+    padding:1px 5px;border-radius:5px;direction:ltr;display:inline-block;unicode-bidi:embed}
+  .hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;direction:ltr;text-align:left;
+    word-break:break-all;background:rgba(0,0,0,.35);border-radius:10px;padding:10px 12px;color:#BFE3CE;margin:8px 0 10px}
+  .guide-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
   @media (min-width:430px){ h1{font-size:29px} }
 </style>
 </head>
@@ -111,17 +137,89 @@
   </a>
   <div class="meta">
     <span>أندرويد</span><span class="dot">·</span>
-    <span>الإصدار 1.0-test.35 · بناء 374 · 11 ميجا</span>
+    <span>الإصدار <bdi dir="ltr">1.0-test.35</bdi> · بناء 374 · 11 ميجا</span>
   </div>
 
-  <div class="note">
-    <b>التثبيت في خطوتين:</b>
-    <ol>
-      <li>دوس «نزّل التطبيق» واستنى الملف ينزل.</li>
-      <li>افتح الملف، ولو ظهرت رسالة إن المصدر غير معروف، اختار «السماح» مرة واحدة بس.</li>
-    </ol>
-    ولو عندك نسخة قديمة، التحديث بيتثبّت فوقها وبياناتك بتفضل زي ما هي.<br>التطبيق دلوقتي لأندرويد بس.
-  </div>
+    <h2 id="install">التثبيت خطوة بخطوة</h2>
+  <ol class="steps">
+    <li><b>نزّل الملف.</b> دوس «نزّل التطبيق» فوق. حجمه حوالي 11 ميجا، وبينزل في التنزيلات باسم <code>blomeo-1.0-test.35-374.apk</code>.</li>
+    <li><b>افتح الملف.</b> من إشعار التنزيل، أو من مدير الملفات ← Downloads. لو المتصفح قال إنه مش عارف يفتحه، اختار «فتح بـ» ← مدير الملفات.</li>
+    <li><b>اسمح بالتثبيت.</b> لو ظهرت رسالة إن التثبيت من مصدر غير معروف، اسمح مرة واحدة — التفاصيل تحت.</li>
+    <li><b>عدّي الفحص.</b> لو Play Protect أو فحص أمني وقف قدامك، اقرأ السبب وكمّل — التفاصيل تحت.</li>
+    <li><b>استنى التثبيت يخلص</b> وبعدها «فتح». لو سألك عن الإشعارات، اسمح عشان التذكيرات توصلك.</li>
+  </ol>
+
+  <details>
+    <summary>«التثبيت من مصدر غير معروف» — معناه إيه وإزاي تسمح</summary>
+    <div class="body">
+      <p>دي مش مشكلة في التطبيق. أندرويد بيمنع أي ملف يتثبت من بره Google Play غير لما تسمح إنت للمصدر اللي بتحمّل منه — المتصفح أو مدير الملفات — إنه يثبّت.</p>
+      <ul>
+        <li><b>أندرويد 8 وأحدث (معظم الموبايلات):</b> الرسالة فيها زرار «الإعدادات»، دوسه وهتلاقي مفتاح «السماح من هذا المصدر» — شغّله وارجع. أو: الإعدادات ← التطبيقات ← الوصول الخاص ← تثبيت تطبيقات غير معروفة ← اختار Chrome أو Files ← اسمح.</li>
+        <li><b>أندرويد 7 وأقدم:</b> الإعدادات ← الأمان ← «مصادر غير معروفة» — مفتاح واحد لكل التطبيقات.</li>
+        <li><b>شاومي وريلمي وأوبو:</b> غالبًا بيطلبوا تأكيد زيادة، وساعات زرار «أنا أعلم بالمخاطر» أو عدّاد ثواني قبل ما يسمح. كمّله.</li>
+        <li>الاسم بيختلف من موبايل لموبايل (مصدر غير معروف / تطبيقات مجهولة / تثبيت من مصادر أخرى)، والمعنى واحد.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Play Protect أو تحذير أمني أثناء التثبيت — معناه إيه وإزاي تكمّل</summary>
+    <div class="body">
+      <p>Play Protect هو فحص جوجل للتطبيقات. التطبيق ده مش بينزل من Google Play، فجوجل مالهاش سجل بيه، وده اللي بيخليها تحذّر. الملف موقّع بشهادة ثابتة وكل نسخة جديدة بتتوقّع بنفس الشهادة، فالتحذير معناه «مش عارفينه»، مش «فيه فيروس اتلقط».</p>
+      <ul>
+        <li><b>«لم يتم فحص هذا التطبيق» أو «مطور غير معروف»:</b> دوس «مزيد من التفاصيل» ← «تثبيت على أي حال».</li>
+        <li><b>«تطبيق غير آمن» وفيها حظر:</b> «مزيد من التفاصيل» ← «تثبيت على أي حال». بعض الأجهزة بتخفي الزرار ده.</li>
+        <li><b>لو الزرار مش موجود:</b> متجر Play ← صورتك ← Play Protect ← الإعدادات ← اقفل «فحص التطبيقات باستخدام Play Protect» مؤقتًا، ثبّت، وارجع شغّله. متسيبهوش مقفول.</li>
+        <li><b>بعد التثبيت:</b> ممكن يظهر «فحص الجهاز بحثًا عن تهديدات» — ده فحص عادي، سيبه يخلص.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>لو التثبيت فشل — الأسباب الشائعة وحل كل واحد</summary>
+    <div class="body">
+      <ul>
+        <li><b>مساحة مش كافية:</b> الملف حوالي 11 ميجا، وبعد التثبيت بياخد حوالي 40 ميجا. سيب 100 ميجا فاضية على الأقل.</li>
+        <li><b>«لم يتم تثبيت التطبيق» من غير سبب:</b> غالبًا مساحة، أو نسخة قديمة متعارضة. شوف البند اللي بعده.</li>
+        <li><b>عندك نسخة أقدم متثبتة:</b> عادي، التثبيت بيتم فوقها وبياناتك بتفضل زي ما هي. لو الرسالة بتقول إن اللي عندك أحدث، يبقى الملف أقدم من نسختك — استنى النسخة الأحدث من نفس اللينك.</li>
+        <li><b>التحميل وقف في النص:</b> قارن حجم الملف باللي مكتوب فوق. لو أصغر، امسحه ونزّله تاني على واي فاي.</li>
+        <li><b>المتصفح حفظه بامتداد تاني (.zip أو .bin):</b> غيّر الاسم لـ <code>.apk</code> من مدير الملفات، أو نزّله بـ Chrome.</li>
+        <li><b>«الملف تالف» أو «الحزمة تبدو غير صالحة»:</b> الملف مش كامل أو مش النسخة الصح. امسحه ونزّله تاني من نفس اللينك، ومتستخدمش ملف وصلك من حد تاني.</li>
+        <li><b>عندك نسخة من التطبيق بتوقيع مختلف</b> (متثبتة من مصدر تاني): لازم تشيل القديمة الأول، وده بيمسح بياناتها — خد نسخة احتياطية قبلها.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>تتأكد إن الملف هو الملف — من غير ما تاخد كلامنا</summary>
+    <div class="body">
+      <p>كل ملف APK ليه بصمة (SHA-256) بتتغير لو اتغيّر فيه بايت واحد. دي بصمة الملف اللي اللينك ده بيدّيه دلوقتي:</p>
+      <div class="hash">2f3a3f6b65886b856296acc3bf892a25db9b4bf7dbc5faebbf0c9f26ab9cf493</div>
+      <p>لو نزّلته على كمبيوتر، اتأكد بنفسك:</p>
+      <ul>
+        <li>ويندوز: <code>certutil -hashfile blomeo-1.0-test.35-374.apk SHA256</code></li>
+        <li>ماك: <code>shasum -a 256 blomeo-1.0-test.35-374.apk</code></li>
+        <li>لينكس: <code>sha256sum blomeo-1.0-test.35-374.apk</code></li>
+      </ul>
+      <p>على الموبايل نفسه مفيش أداة مدمجة بتحسب البصمة، فمحتاج تطبيق تيرمنال (زي Termux). أغلب الناس مش هتعمل ده، وده مقبول: اللي هيعمله هيطلع نفس البصمة.</p>
+      <p>حاجات أسهل تتأكد منها بعد التثبيت: اسم الحزمة <code>com.hayatai.app</code> في «معلومات التطبيق»، ورقم البناء في الإعدادات ← التحديثات لازم يطابق اللي مكتوب فوق (بناء 374).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>أول ما تفتح التطبيق — بيسأل عن إيه</summary>
+    <div class="body">
+      <ul>
+        <li><b>جولة قصيرة</b> بتشرح التطبيق، وتقدر تعديها.</li>
+        <li><b>قفل التطبيق:</b> بيعرض عليك رقم سري أو بصمة. لو حطيته، هيديك مفتاح استرجاع — احفظه في مكان آمن، لأنه لو ضاع مع الرقم مفيش طريقة ترجّع البيانات.</li>
+        <li><b>الميكروفون:</b> بيتطلب أول مرة تسجّل فضفضة صوتية.</li>
+        <li><b>الإشعارات:</b> بتتطلب لو فعّلت التذكيرات (أندرويد 13 وأحدث بيسأل صراحة).</li>
+        <li><b>النسخة الاحتياطية اختيارية:</b> تسجيل بجوجل وكلمة سر للتشفير، والنسخة بتتحفظ مشفّرة في مساحة مخفية في Drive بتاعك.</li>
+        <li><b>مفتاح Gemini:</b> المزايا الذكية (المستشار، تحليل المزاج، تفريغ الصوت) محتاجة مفتاح Gemini بتاعك، والتطبيق بيشرحلك تجيبه منين. اليوميات والمهام والعادات شغالة من غيره.</li>
+      </ul>
+    </div>
+  </details>
+  <p class="guide-note">التطبيق دلوقتي لأندرويد بس، مفيش نسخة للآيفون.</p>
 
   <h2>اللي جوه التطبيق</h2>
   <div class="list">
