@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-manifest="manifest-test.json">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#11261C">
+<title>بلوميو — نزّل التطبيق</title>
+<meta name="description" content="بلوميو: يوميات ومهام وعادات ومستشار ذكي، وبياناتك على جهازك. نزّل نسخة الأندرويد من هنا.">
+<style>
+  :root{
+    --bg:#11261C; --bg2:#163326; --card:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.10); --ink:#F2F7F3; --muted:#A9C3B4;
+    --mint:#8FE3B8; --mint-ink:#0C2318;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #1E4433 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink); line-height:1.85; min-height:100vh;
+    padding:28px 18px 44px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .mark{
+    width:52px;height:52px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(160deg,#9BE8C0,#4FBE8B);
+    color:#0B2117;font-size:28px;font-weight:800;line-height:52px;text-align:center;
+    box-shadow:0 6px 18px rgba(79,190,139,.25);
+  }
+  .brand-txt{font-size:20px;font-weight:800;letter-spacing:.2px}
+  .brand-sub{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:-2px}
+
+  h1{font-size:26px;line-height:1.5;font-weight:800;margin-bottom:10px}
+  .lede{color:#CFE1D6;font-size:15.5px;margin-bottom:24px}
+
+  .dl{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;min-height:58px;padding:14px 20px;
+    background:linear-gradient(180deg,#9BE8C0,#63CF9B);
+    color:var(--mint-ink);text-decoration:none;
+    font-size:17.5px;font-weight:800;border-radius:18px;
+    box-shadow:0 10px 24px rgba(99,207,155,.22);
+    border:0;
+  }
+  .dl:active{transform:translateY(1px)}
+  .dl svg{flex:0 0 auto}
+  .meta{
+    text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px;
+    display:flex;justify-content:center;flex-wrap:wrap;gap:6px
+  }
+  .meta span{white-space:nowrap}
+  .dot{opacity:.45}
+
+  .note{
+    margin-top:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;font-size:13.5px;color:#D3E3D9
+  }
+  .note b{color:#fff;font-weight:700}
+  .note ol{margin:6px 18px 0 0;padding:0}
+  .note li{margin-bottom:2px}
+
+  h2{font-size:17px;font-weight:800;margin:34px 0 14px;display:flex;align-items:center;gap:8px}
+  h2:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--mint);display:inline-block}
+
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:13px 14px;
+  }
+  .ico{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;
+    background:rgba(143,227,184,.13);display:flex;align-items:center;justify-content:center;margin-top:2px
+  }
+  .ico svg{width:18px;height:18px;stroke:var(--mint);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .t{font-size:14.5px;font-weight:700;color:#fff;margin-bottom:1px}
+  .d{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .privacy{
+    margin-top:26px;background:linear-gradient(180deg,rgba(143,227,184,.10),rgba(143,227,184,.03));
+    border:1px solid rgba(143,227,184,.22);border-radius:18px;padding:16px 18px;font-size:13.5px;color:#D6E7DC
+  }
+  .privacy b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer a{color:#BFE3CE;text-decoration:none;border-bottom:1px solid rgba(191,227,206,.35);padding-bottom:1px}
+
+  .steps{margin:0 0 14px;padding:0;list-style:none;counter-reset:s}
+  .steps li{position:relative;padding:0 40px 14px 0;font-size:14px;color:#D3E3D9;counter-increment:s}
+  .steps li:before{content:counter(s);position:absolute;right:0;top:1px;width:26px;height:26px;border-radius:9px;
+    background:rgba(143,227,184,.14);color:var(--mint);font-size:13px;font-weight:800;text-align:center;line-height:26px}
+  .steps li:last-child{padding-bottom:0}
+  .steps b{color:#fff}
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+  details[open]{background:rgba(255,255,255,.075)}
+  summary{list-style:none;cursor:pointer;padding:14px 16px;font-size:14px;font-weight:700;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:"";flex:0 0 auto;width:8px;height:8px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);
+    transform:rotate(-45deg);transition:transform .15s ease;margin-left:2px}
+  details[open] summary:after{transform:rotate(135deg)}
+  .body{padding:0 16px 16px;font-size:13.5px;color:#C9DCD0;line-height:1.8}
+  .body p{margin-bottom:8px}
+  .body ul{margin:0 18px 8px 0;padding:0}
+  .body li{margin-bottom:5px}
+  .body b{color:#fff}
+  .body code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;background:rgba(0,0,0,.35);
+    padding:1px 5px;border-radius:5px;direction:ltr;display:inline-block;unicode-bidi:embed}
+  .hash{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.7;direction:ltr;text-align:left;
+    word-break:break-all;background:rgba(0,0,0,.35);border-radius:10px;padding:10px 12px;color:#BFE3CE;margin:8px 0 10px}
+  .guide-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+
+  @media (min-width:430px){ h1{font-size:29px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="mark">b</div>
+    <div>
+      <div class="brand-txt">بلوميو</div>
+      <div class="brand-sub">Blomeo AI</div>
+    </div>
+  </div>
+
+  <h1>مساحتك الهادية للتدوين ومتابعة نفسك</h1>
+  <p class="lede">يوميات، مهام، عادات، ومستشار ذكي — كل ده في تطبيق واحد، وبياناتك على جهازك.</p>
+
+  <a class="dl" id="dl" href="https://github.com/wahdlyallh-cloud/blomeo-apk/releases/download/v1.0-test.36/blomeo-1.0-test.36-375.apk">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+    نزّل التطبيق
+  </a>
+  <div class="meta">
+    <span>أندرويد</span><span class="dot">·</span>
+    <span class="ok" hidden>الإصدار <bdi dir="ltr" data-fill="versionName">—</bdi> · بناء <span data-fill="versionCode">—</span> · <span data-fill="sizeMb">—</span> ميجا</span>
+    <span class="fallback">أحدث نسخة</span>
+  </div>
+
+    <h2 id="install">التثبيت خطوة بخطوة</h2>
+  <ol class="steps">
+    <li><b>نزّل الملف.</b> دوس «نزّل التطبيق» فوق. حجمه حوالي <span data-fill="sizeMb">11</span> ميجا، وبينزل في التنزيلات باسم <code data-fill="fileName">blomeo.apk</code>.</li>
+    <li><b>افتح الملف.</b> من إشعار التنزيل، أو من مدير الملفات ← Downloads. لو المتصفح قال إنه مش عارف يفتحه، اختار «فتح بـ» ← مدير الملفات.</li>
+    <li><b>اسمح بالتثبيت.</b> لو ظهرت رسالة إن التثبيت من مصدر غير معروف، اسمح مرة واحدة — التفاصيل تحت.</li>
+    <li><b>اقرأ أي رسالة من Play Protect.</b> لو ظهر فحص أو تحذير أمني، اقرأ اللي بيقوله قبل ما تكمّل — التفاصيل تحت.</li>
+    <li><b>استنى التثبيت يخلص</b> وبعدها «فتح». لو سألك عن الإشعارات، اسمح عشان التذكيرات توصلك.</li>
+  </ol>
+
+  <details>
+    <summary>«التثبيت من مصدر غير معروف» — معناه إيه وإزاي تسمح</summary>
+    <div class="body">
+      <p>دي مش مشكلة في التطبيق. أندرويد بيمنع أي ملف يتثبت من بره Google Play غير لما تسمح إنت للمصدر اللي بتحمّل منه — المتصفح أو مدير الملفات — إنه يثبّت.</p>
+      <ul>
+        <li><b>أندرويد 8 وأحدث (معظم الموبايلات):</b> الرسالة فيها زرار «الإعدادات»، دوسه وهتلاقي مفتاح «السماح من هذا المصدر» — شغّله وارجع. أو: الإعدادات ← التطبيقات ← الوصول الخاص ← تثبيت تطبيقات غير معروفة ← اختار Chrome أو Files ← اسمح.</li>
+        <li><b>أندرويد 7 وأقدم:</b> الإعدادات ← الأمان ← «مصادر غير معروفة» — مفتاح واحد لكل التطبيقات.</li>
+        <li><b>شاومي وريلمي وأوبو:</b> غالبًا بيطلبوا تأكيد زيادة، وساعات زرار «أنا أعلم بالمخاطر» أو عدّاد ثواني قبل ما يسمح. كمّله.</li>
+        <li>الاسم بيختلف من موبايل لموبايل (مصدر غير معروف / تطبيقات مجهولة / تثبيت من مصادر أخرى)، والمعنى واحد.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>Play Protect أو تحذير أمني أثناء التثبيت — الفرق بينه وبين إذن التثبيت، وإمتى تكمّل وإمتى تقف</summary>
+    <div class="body">
+      <p>في حاجتين مختلفين خالص بيتلخبطوا مع بعض، ولازم تتفرّق:</p>
+      <ul>
+        <li><b>إذن التثبيت من مصدر غير معروف:</b> ده إعداد أندرويد عادي، ومسموح تديه للمتصفح اللي بتنزّل بيه مرة واحدة (شرحه في البانل اللي فوق). ده مش حكم على الملف، ومفيش فيه خطر في حد ذاته.</li>
+        <li><b>فحص Play Protect:</b> ده حكم أمني من جوجل على الملف نفسه. ده اللي لازم تاخده بجدية.</li>
+      </ul>
+      <p>القاعدة: سيب Play Protect شغال. البصمة اللي منشورة فوق بتثبت إن الملف هو نفسه اللي بينزّل من اللينك ده — مش إن الملف آمن. الأمان حكم تاني، وشغله على Play Protect مش على البصمة.</p>
+      <ul>
+        <li><b>لو ظهر تحذير</b> (زي إن التطبيق مش متفحص أو إن المطوّر مش معروف): اقرأ اللي مكتوب. تقدر تكمّل التثبيت لو واثق في مصدر الملف — يعني اللينك ده اللي جالك من صاحب التطبيق، والملف اللي بصمته مطابقة للمكتوب فوق. الاختيار اللي بيكمّل بيختلف مكانه وشكله من جهاز لجهاز، وغالبًا بيكون جوه «مزيد من التفاصيل» أو تحت التحذير نفسه.</li>
+        <li><b>لو منع التثبيت أو قال إن التطبيق غير آمن:</b> متثبتوش. متحاولش تتخطى الحظر بأي طريقة، ومتقفلش Play Protect عشان تكمّل. ابعتلنا صورة من الرسالة وإحنا نشوفها معاك.</li>
+        <li><b>بعد التثبيت:</b> ممكن يظهر «فحص الجهاز بحثًا عن تهديدات» — سيبه يخلص.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>لو التثبيت فشل — الأسباب الشائعة وحل كل واحد</summary>
+    <div class="body">
+      <ul>
+        <li><b>مساحة مش كافية:</b> الملف حوالي <span data-fill="sizeMb">11</span> ميجا، وبعد التثبيت بياخد حوالي 40 ميجا. سيب 100 ميجا فاضية على الأقل.</li>
+        <li><b>«لم يتم تثبيت التطبيق» من غير سبب:</b> غالبًا مساحة، أو نسخة قديمة متعارضة. شوف البند اللي بعده.</li>
+        <li><b>عندك نسخة أقدم متثبتة:</b> عادي، التثبيت بيتم فوقها وبياناتك بتفضل زي ما هي. لو الرسالة بتقول إن اللي عندك أحدث، يبقى الملف اللي نزّلته أقدم من نسختك — سيبه، واستنى النسخة الأحدث من نفس اللينك.</li>
+        <li><b>التحميل وقف في النص:</b> قارن حجم الملف باللي مكتوب فوق. لو أصغر، امسحه ونزّله تاني على واي فاي.</li>
+        <li><b>المتصفح حفظه بامتداد تاني (.zip أو .bin):</b> غيّر الاسم لـ <code>.apk</code> من مدير الملفات، أو نزّله بـ Chrome.</li>
+        <li><b>«الملف تالف» أو «الحزمة تبدو غير صالحة»:</b> الملف مش كامل أو مش النسخة الصح. امسحه ونزّله تاني من نفس اللينك، ومتستخدمش ملف وصلك من حد تاني.</li>
+        <li><b>عندك نسخة من التطبيق بتوقيع مختلف</b> (متثبتة من مصدر تاني): التثبيت مش هيعرف يعدّي، ومفيش حل آمن من غير ما تشيل النسخة التانية. متشيلهاش بنفسك ومتمسحش بياناتها — كلّمنا وإحنا نقولك إيه الخطوات الآمنة في حالتك.</li>
+      </ul>
+      <p><b>قبل أي محاولة تثبيت:</b> متشيلش التطبيق ومتمسحش بياناته كحل لأي مشكلة. اليوميات والمهام متخزنة على الموبايل نفسه، والنسخة الاحتياطية مش بترجع غير بكلمة السر أو بمفتاح الاسترجاع (24 حرف) — لو مش معاك واحد منهم، شيل التطبيق معناه إن اليوميات ضاعت. ولو هتنقل لموبايل تاني: خد نسخة احتياطية الأول، واحفظ مفتاح الاسترجاع، وبعدها بس فكّر في أي حاجة تتشال.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>تتأكد إن الملف هو الملف — من غير ما تاخد كلامنا</summary>
+    <div class="body">
+      <p>كل ملف APK ليه بصمة (SHA-256) بتتغير لو اتغيّر فيه بايت واحد. دي بصمة الملف اللي اللينك ده بيدّيه دلوقتي:</p>
+      <div class="hash ok" hidden data-fill="sha256">—</div>
+      <p class="fallback">مقدرناش نقرا بيانات النسخة من الصفحة دلوقتي، فمش هنكتب بصمة يمكن تكون قديمة. بصمة الملف اللي بينزّل موجودة في <a href="https://github.com/wahdlyallh-cloud/blomeo-apk/releases/latest">صفحة الإصدارات</a>.</p>
+      <p>لو نزّلته على كمبيوتر، اتأكد بنفسك:</p>
+      <ul>
+        <li>ويندوز: <code>certutil -hashfile <span data-fill="fileName">blomeo.apk</span> SHA256</code></li>
+        <li>ماك: <code>shasum -a 256 <span data-fill="fileName">blomeo.apk</span></code></li>
+        <li>لينكس: <code>sha256sum <span data-fill="fileName">blomeo.apk</span></code></li>
+      </ul>
+      <p>على الموبايل نفسه مفيش أداة مدمجة بتحسب البصمة، فمحتاج تطبيق تيرمنال (زي Termux). أغلب الناس مش هتعمل ده، وده مقبول: اللي هيعمله هيطلع نفس البصمة.</p>
+      <p>حاجات أسهل تتأكد منها بعد التثبيت: اسم الحزمة <code>com.hayatai.app</code> في «معلومات التطبيق»، ورقم البناء في الإعدادات ← التحديثات لازم يطابق اللي مكتوب فوق (بناء <span data-fill="versionCode">375</span>).</p>
+    </div>
+  </details>
+
+  <details>
+    <summary>أول ما تفتح التطبيق — بيسأل عن إيه</summary>
+    <div class="body">
+      <ul>
+        <li><b>جولة قصيرة</b> بتشرح التطبيق، وتقدر تعديها.</li>
+        <li><b>قفل التطبيق:</b> بيعرض عليك رقم سري أو بصمة. لو حطيته، هيديك مفتاح استرجاع — احفظه في مكان آمن، لأنه لو ضاع مع الرقم مفيش طريقة ترجّع البيانات.</li>
+        <li><b>الميكروفون:</b> بيتطلب أول مرة تسجّل فضفضة صوتية.</li>
+        <li><b>الإشعارات:</b> بتتطلب لو فعّلت التذكيرات (أندرويد 13 وأحدث بيسأل صراحة).</li>
+        <li><b>النسخة الاحتياطية اختيارية:</b> تسجيل بجوجل وكلمة سر للتشفير، والنسخة بتتحفظ مشفّرة في مساحة مخفية في Drive بتاعك.</li>
+        <li><b>مفتاح Gemini:</b> المزايا الذكية (المستشار، تحليل المزاج، تفريغ الصوت) محتاجة مفتاح Gemini بتاعك، والتطبيق بيشرحلك تجيبه منين. اليوميات والمهام والعادات شغالة من غيره.</li>
+      </ul>
+    </div>
+  </details>
+  <p class="guide-note">التطبيق دلوقتي لأندرويد بس، مفيش نسخة للآيفون.</p>
+
+  <h2>اللي جوه التطبيق</h2>
+  <div class="list">
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+      <div><div class="t">يوميات بمحرر كامل</div><div class="d">عنوان، تنسيق، ألوان، وسوم، وبحث في كل اللي كتبته.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+      <div><div class="t">فضفضة صوتية</div><div class="d">اتكلم براحتك، والتطبيق يكتب اللي قلته.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg></div>
+      <div><div class="t">تحليل المزاج</div><div class="d">يقرا اللي كتبته ويطلّع المشاعر اللي فيه بنسب، بدل ما تحاول تفتكرها.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h10"/><path d="m17 5 1.5 3 3 .4-2.2 2.1.6 3-2.9-1.6L14 13.5l.6-3L12.4 8.4l3-.4L17 5Z"/></svg></div>
+      <div><div class="t">مهام وعادات وامتنان</div><div class="d">مهام اليوم، مصفوفة العادات، وبطاقات امتنان — كلهم في نفس المكان.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 0-3.1 6.3"/><path d="M8 12h8"/></svg></div>
+      <div><div class="t">تقويم</div><div class="d">تشوف أيامك اللي فاتت واللي جاية من غير ما تدوّر.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.4A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+      <div><div class="t">مستشار شخصي ومستشار عام</div><div class="d">تحكي وتاخد رد، وتقدر ترفق صور وملفات. ومحادثة مفتوحة في أي موضوع.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 4 3.5 6.7 8 8 4.5-1.3 8-4 8-8V7l-8-4Z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg></div>
+      <div><div class="t">مرشد بلوميو</div><div class="d">يسأل عن أي حاجة في التطبيق نفسه ويجاوبك، من غير ما يقرا بياناتك.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 4-5"/></svg></div>
+      <div><div class="t">التقدم والبيانات</div><div class="d">رسوم بتوريك حالك مع الوقت، وتقارير PDF تنفع تاخدها معاك لجلسة العلاج.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h6v6H4z"/><path d="M14 12h6v6h-6z"/><path d="M10 9h4"/></svg></div>
+      <div><div class="t">ملفات خاصة</div><div class="d">قسم الذكاء الاصطناعي مش بيوصله خالص — ليك انت بس.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 11V8a6 6 0 0 1 12 0v3"/><path d="M5 11h14v9H5z"/><path d="M12 15v2"/></svg></div>
+      <div><div class="t">قفل التطبيق</div><div class="d">رقم سري أو بصمة، ومفتاح استرجاع تحفظه انت.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 9.5 3.7 3.7 0 0 1 17 18H7Z"/><path d="M12 11v5"/><path d="m10 14 2 2 2-2"/></svg></div>
+      <div><div class="t">نسخة احتياطية اختيارية</div><div class="d">بتتشفّر على جهازك الأول، وبعدين تتحفظ في مساحة مخفية في Google Drive بتاعك.</div></div>
+    </div>
+
+  </div>
+
+  <div class="privacy">
+    <b>بياناتك تفضل بياناتك</b>
+    اليوميات والمرفقات بتتحفظ على جهازك، ومفيش سيرفر عندنا بيخزّن كتاباتك. مفيش حسابات عندنا، ولا إعلانات، ولا تتبّع.
+  </div>
+
+  <footer>
+    <span>بلوميو — الإصدار 1.0</span>
+    <a href="privacy.html">سياسة الخصوصية</a>
+  </footer>
+
+</div>
+  <script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var src = params.get('manifest') || document.documentElement.getAttribute('data-manifest') || 'blomeo.json';
+    function state(s) { document.documentElement.setAttribute('data-manifest-state', s); }
+    function showFallback() {
+      document.querySelectorAll('.fallback').forEach(function (e) { e.hidden = false; });
+      document.querySelectorAll('.ok').forEach(function (e) { e.hidden = true; });
+      state('failed');
+    }
+    fetch(src, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (m) {
+        var need = ['versionName', 'versionCode', 'sizeBytes', 'sha256', 'apkUrl'];
+        need.forEach(function (k) {
+          if (m[k] === undefined || m[k] === null || m[k] === '') throw new Error('missing ' + k);
+        });
+        if (!/^[0-9a-fA-F]{64}$/.test(String(m.sha256))) throw new Error('bad sha256');
+        if (!/^https:\/\//.test(String(m.apkUrl))) throw new Error('bad apkUrl');
+        var name = decodeURIComponent(String(m.apkUrl).split('/').pop().split('?')[0]);
+        var vals = {
+          versionName: String(m.versionName),
+          versionCode: String(m.versionCode),
+          sizeMb: String(Math.round(Number(m.sizeBytes) / 1048576)),
+          sha256: String(m.sha256).toLowerCase(),
+          fileName: name || 'blomeo.apk'
+        };
+        document.querySelectorAll('[data-fill]').forEach(function (e) {
+          var v = vals[e.getAttribute('data-fill')];
+          if (v !== undefined) e.textContent = v;
+        });
+        var dl = document.getElementById('dl');
+        if (dl) dl.setAttribute('href', String(m.apkUrl));
+        document.querySelectorAll('.ok').forEach(function (e) { e.hidden = false; });
+        document.querySelectorAll('.fallback').forEach(function (e) { e.hidden = true; });
+        state('ok');
+      })
+      .catch(showFallback);
+  })();
+  </script>
+</body>
+</html>
