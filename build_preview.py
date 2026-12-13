@@ -8,6 +8,12 @@ def rep(old, new, count=1):
     assert n == count, f'expected {count} got {n} for: {old[:60]}'
     out = out.replace(old, new)
 
+CONSTANT = 'https://github.com/wahdlyallh-cloud/blomeo-apk/releases/latest/download/blomeo.apk'
+
+# 0 button target: always the fixed address, so the page never names a versioned file
+rep('href="https://github.com/wahdlyallh-cloud/blomeo-apk/releases/download/v1.0-test.36/blomeo-1.0-test.36-375.apk"',
+    'href="%s"' % CONSTANT)
+
 # 1 button id
 rep('<a class="dl" href="', '<a class="dl" id="dl" href="')
 
