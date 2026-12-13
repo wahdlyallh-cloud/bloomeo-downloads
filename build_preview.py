@@ -12,9 +12,9 @@ def rep(old, new, count=1):
 rep('<a class="dl" href="', '<a class="dl" id="dl" href="')
 
 # 2 meta line
-rep('    <span>الإصدار <bdi dir="ltr">1.0-test.36</bdi> · بناء 375 · 11 ميجا</span>',
-    '    <span class="ok" hidden>الإصدار <bdi dir="ltr" data-fill="versionName">—</bdi> · بناء <span data-fill="versionCode">—</span> · <span data-fill="sizeMb">—</span> ميجا</span>\n'
-    '    <span class="fallback">أحدث نسخة</span>')
+rep('    <span>أندرويد</span><span class="dot">·</span>\n    <span>الإصدار <bdi dir="ltr">1.0-test.36</bdi> · بناء 375 · 11 ميجا</span>',
+    '    <span>أندرويد</span><span class="dot ok" hidden>·</span>\n'
+    '    <span class="ok" hidden>الإصدار <bdi dir="ltr" data-fill="versionName">—</bdi> · بناء <span data-fill="versionCode">—</span> · <span data-fill="sizeMb">—</span> ميجا</span>')
 
 # 3 step 1
 rep('حجمه حوالي 11 ميجا، وبينزل في التنزيلات باسم <code>blomeo-1.0-test.36-375.apk</code>.',
