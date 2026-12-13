@@ -2,41 +2,198 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Blomeo — يومياتك ومهامك وعاداتك</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#11261C">
+<title>بلوميو — نزّل التطبيق</title>
+<meta name="description" content="بلوميو: يوميات ومهام وعادات ومستشار ذكي، وبياناتك على جهازك. نزّل نسخة الأندرويد من هنا.">
 <style>
-  :root { color-scheme: light; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: #F4F7F3; color: #22352B; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-  main { max-width: 520px; width: 100%; background: #fff; border-radius: 24px; padding: 40px 32px; box-shadow: 0 8px 30px rgba(34,53,43,.08); text-align: center; }
-  .logo { width: 64px; height: 64px; border-radius: 18px; background: #2D6A4F; color: #fff; font-size: 30px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-  h1 { font-size: 26px; margin-bottom: 8px; }
-  .tag { color: #4E685B; font-size: 15px; line-height: 1.8; margin-bottom: 20px; }
-  ul { list-style: none; text-align: right; margin: 0 auto 24px; max-width: 380px; }
-  li { padding: 8px 0; border-bottom: 1px solid #EDF2EE; font-size: 14px; line-height: 1.7; }
-  li:last-child { border-bottom: 0; }
-  a.btn { display: inline-block; background: #2D6A4F; color: #fff; text-decoration: none; font-weight: 700; font-size: 14px; padding: 12px 24px; border-radius: 14px; margin: 4px; }
-  a.link { color: #2D6A4F; font-size: 13px; text-decoration: underline; }
-  .en { direction: ltr; text-align: left; margin-top: 28px; padding-top: 20px; border-top: 1px dashed #DCE7E0; color: #51665B; font-size: 13px; line-height: 1.7; }
+  :root{
+    --bg:#11261C; --bg2:#163326; --card:rgba(255,255,255,.055);
+    --line:rgba(255,255,255,.10); --ink:#F2F7F3; --muted:#A9C3B4;
+    --mint:#8FE3B8; --mint-ink:#0C2318;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,Tahoma,sans-serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%, #1E4433 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink); line-height:1.85; min-height:100vh;
+    padding:28px 18px 44px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:520px;margin:0 auto}
+
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}
+  .mark{
+    width:52px;height:52px;border-radius:16px;flex:0 0 auto;
+    background:linear-gradient(160deg,#9BE8C0,#4FBE8B);
+    color:#0B2117;font-size:28px;font-weight:800;line-height:52px;text-align:center;
+    box-shadow:0 6px 18px rgba(79,190,139,.25);
+  }
+  .brand-txt{font-size:20px;font-weight:800;letter-spacing:.2px}
+  .brand-sub{font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:-2px}
+
+  h1{font-size:26px;line-height:1.5;font-weight:800;margin-bottom:10px}
+  .lede{color:#CFE1D6;font-size:15.5px;margin-bottom:24px}
+
+  .dl{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    width:100%;min-height:58px;padding:14px 20px;
+    background:linear-gradient(180deg,#9BE8C0,#63CF9B);
+    color:var(--mint-ink);text-decoration:none;
+    font-size:17.5px;font-weight:800;border-radius:18px;
+    box-shadow:0 10px 24px rgba(99,207,155,.22);
+    border:0;
+  }
+  .dl:active{transform:translateY(1px)}
+  .dl svg{flex:0 0 auto}
+  .meta{
+    text-align:center;color:var(--muted);font-size:12.5px;margin-top:10px;
+    display:flex;justify-content:center;flex-wrap:wrap;gap:6px
+  }
+  .meta span{white-space:nowrap}
+  .dot{opacity:.45}
+
+  .note{
+    margin-top:18px;background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:14px 16px;font-size:13.5px;color:#D3E3D9
+  }
+  .note b{color:#fff;font-weight:700}
+  .note ol{margin:6px 18px 0 0;padding:0}
+  .note li{margin-bottom:2px}
+
+  h2{font-size:17px;font-weight:800;margin:34px 0 14px;display:flex;align-items:center;gap:8px}
+  h2:before{content:"";width:4px;height:18px;border-radius:2px;background:var(--mint);display:inline-block}
+
+  .list{display:flex;flex-direction:column;gap:10px}
+  .item{
+    display:flex;gap:12px;align-items:flex-start;
+    background:var(--card);border:1px solid var(--line);
+    border-radius:16px;padding:13px 14px;
+  }
+  .ico{
+    flex:0 0 auto;width:34px;height:34px;border-radius:11px;
+    background:rgba(143,227,184,.13);display:flex;align-items:center;justify-content:center;margin-top:2px
+  }
+  .ico svg{width:18px;height:18px;stroke:var(--mint);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .t{font-size:14.5px;font-weight:700;color:#fff;margin-bottom:1px}
+  .d{font-size:13px;color:var(--muted);line-height:1.7}
+
+  .privacy{
+    margin-top:26px;background:linear-gradient(180deg,rgba(143,227,184,.10),rgba(143,227,184,.03));
+    border:1px solid rgba(143,227,184,.22);border-radius:18px;padding:16px 18px;font-size:13.5px;color:#D6E7DC
+  }
+  .privacy b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+
+  footer{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+  footer a{color:#BFE3CE;text-decoration:none;border-bottom:1px solid rgba(191,227,206,.35);padding-bottom:1px}
+  @media (min-width:430px){ h1{font-size:29px} }
 </style>
 </head>
 <body>
-<main>
-  <div class="logo">b</div>
-  <h1>Blomeo</h1>
-  <p class="tag">مساحتك الآمنة للتدوين والنمو: يوميات، مهام، عادات، وامتنان — على جهازك أولًا.</p>
-  <ul>
-    <li>بياناتك تُحفظ على جهازك، وليس لدينا خوادم تخزّن كتاباتك.</li>
-    <li>النسخة الاحتياطية اختيارية: مشفّرة على جهازك وتُحفظ في مساحة مخفية في Google Drive الخاص بك.</li>
-    <li>الذكاء الاصطناعي يعمل بمفتاح Gemini الذي تدخله أنت، ويبقى على جهازك.</li>
-    <li>قفل التطبيق برمز أو بصمة، مع مفتاح استرجاع تحفظه أنت.</li>
-  </ul>
-  <a class="btn" href="https://github.com/wahdlyallh-cloud/bloomeo-downloads/releases/download/v1.0/blomeo-1.0-test.4-296.apk">التحميل من GitHub</a>
-  <a class="btn" href="privacy.html" style="background:#4E685B">سياسة الخصوصية</a>
-  <div class="en">
-    Blomeo is a private journaling, tasks and habits app. Your data lives on your device. The optional backup is encrypted on your device and stored in a hidden folder in your own Google Drive. AI features use your own Gemini key. No accounts on our side, no ads, no tracking.
-    <br><a class="link" href="privacy.html">Privacy Policy</a> · <a class="link" href="https://github.com/wahdlyallh-cloud/bloomeo-downloads">Releases</a>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="mark">b</div>
+    <div>
+      <div class="brand-txt">بلوميو</div>
+      <div class="brand-sub">Blomeo AI</div>
+    </div>
   </div>
-</main>
+
+  <h1>مساحتك الهادية للتدوين ومتابعة نفسك</h1>
+  <p class="lede">يوميات، مهام، عادات، ومستشار ذكي — كل ده في تطبيق واحد، وبياناتك على جهازك.</p>
+
+  <a class="dl" href="https://github.com/wahdlyallh-cloud/bloomeo-downloads/releases/download/v1.0/blomeo-1.0-test.4-296.apk">
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+    نزّل التطبيق
+  </a>
+  <div class="meta">
+    <span>أندرويد</span><span class="dot">·</span>
+    <span>الإصدار 1.0 · بناء 296</span><span class="dot">·</span>
+    <span>11 ميجا</span>
+  </div>
+
+  <div class="note">
+    <b>التثبيت في خطوتين:</b>
+    <ol>
+      <li>دوس «نزّل التطبيق» واستنى الملف ينزل.</li>
+      <li>افتح الملف، ولو ظهرت رسالة إن المصدر غير معروف، اختار «السماح» مرة واحدة بس.</li>
+    </ol>
+    ولو عندك نسخة قديمة، التحديث بيتثبّت فوقها وبياناتك بتفضل زي ما هي.<br>التطبيق دلوقتي لأندرويد بس.
+  </div>
+
+  <h2>اللي جوه التطبيق</h2>
+  <div class="list">
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+      <div><div class="t">يوميات بمحرر كامل</div><div class="d">عنوان، تنسيق، ألوان، وسوم، وبحث في كل اللي كتبته.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></div>
+      <div><div class="t">فضفضة صوتية</div><div class="d">اتكلم براحتك، والتطبيق يكتب اللي قلته.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9Z"/></svg></div>
+      <div><div class="t">تحليل المزاج</div><div class="d">يقرا اللي كتبته ويطلّع المشاعر اللي فيه بنسب، بدل ما تحاول تفتكرها.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h10M4 12h7M4 18h10"/><path d="m17 5 1.5 3 3 .4-2.2 2.1.6 3-2.9-1.6L14 13.5l.6-3L12.4 8.4l3-.4L17 5Z"/></svg></div>
+      <div><div class="t">مهام وعادات وامتنان</div><div class="d">مهام اليوم، مصفوفة العادات، وبطاقات امتنان — كلهم في نفس المكان.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 0-3.1 6.3"/><path d="M8 12h8"/></svg></div>
+      <div><div class="t">تقويم</div><div class="d">تشوف أيامك اللي فاتت واللي جاية من غير ما تدوّر.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L4 21l1.4-4.4A8.5 8.5 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></div>
+      <div><div class="t">مستشار شخصي ومستشار عام</div><div class="d">تحكي وتاخد رد، وتقدر ترفق صور وملفات. ومحادثة مفتوحة في أي موضوع.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 4 7v6c0 4 3.5 6.7 8 8 4.5-1.3 8-4 8-8V7l-8-4Z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg></div>
+      <div><div class="t">مرشد بلوميو</div><div class="d">يسأل عن أي حاجة في التطبيق نفسه ويجاوبك، من غير ما يقرا بياناتك.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 4-4 3 3 4-5"/></svg></div>
+      <div><div class="t">التقدم والبيانات</div><div class="d">رسوم بتوريك حالك مع الوقت، وتقارير PDF تنفع تاخدها معاك لجلسة العلاج.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h6v6H4z"/><path d="M14 12h6v6h-6z"/><path d="M10 9h4"/></svg></div>
+      <div><div class="t">ملفات خاصة</div><div class="d">قسم الذكاء الاصطناعي مش بيوصله خالص — ليك انت بس.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 11V8a6 6 0 0 1 12 0v3"/><path d="M5 11h14v9H5z"/><path d="M12 15v2"/></svg></div>
+      <div><div class="t">قفل التطبيق</div><div class="d">رقم سري أو بصمة، ومفتاح استرجاع تحفظه انت.</div></div>
+    </div>
+
+    <div class="item">
+      <div class="ico"><svg viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-8A5.5 5.5 0 0 1 17 9.5 3.7 3.7 0 0 1 17 18H7Z"/><path d="M12 11v5"/><path d="m10 14 2 2 2-2"/></svg></div>
+      <div><div class="t">نسخة احتياطية اختيارية</div><div class="d">بتتشفّر على جهازك الأول، وبعدين تتحفظ في مساحة مخفية في Google Drive بتاعك.</div></div>
+    </div>
+
+  </div>
+
+  <div class="privacy">
+    <b>بياناتك تفضل بياناتك</b>
+    اليوميات والمرفقات بتتحفظ على جهازك، ومفيش سيرفر عندنا بيخزّن كتاباتك. مفيش حسابات عندنا، ولا إعلانات، ولا تتبّع.
+  </div>
+
+  <footer>
+    <span>بلوميو — الإصدار 1.0</span>
+    <a href="privacy.html">سياسة الخصوصية</a>
+  </footer>
+
+</div>
 </body>
 </html>
