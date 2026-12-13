@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-manifest="blomeo.json">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -131,18 +131,19 @@
   <h1>مساحتك الهادية للتدوين ومتابعة نفسك</h1>
   <p class="lede">يوميات، مهام، عادات، ومستشار ذكي — كل ده في تطبيق واحد، وبياناتك على جهازك.</p>
 
-  <a class="dl" href="https://github.com/wahdlyallh-cloud/blomeo-apk/releases/download/v1.0-test.38/blomeo-1.0-test.38-377.apk">
+  <a class="dl" id="dl" href="https://github.com/wahdlyallh-cloud/blomeo-apk/releases/latest/download/blomeo.apk">
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
     نزّل التطبيق
   </a>
   <div class="meta">
-    <span>أندرويد</span><span class="dot">·</span>
-    <span>الإصدار <bdi dir="ltr">1.0-test.38</bdi> · بناء 377 · 11 ميجا</span>
+    <span>أندرويد</span><span class="dot ok" hidden>·</span>
+    <span class="ok" hidden>الإصدار <bdi dir="ltr" data-fill="versionName">—</bdi> · بناء <span data-fill="versionCode">—</span> · <span data-fill="sizeMb">—</span> ميجا</span>
+    <span class="fallback">أحدث نسخة متاحة</span>
   </div>
 
     <h2 id="install">التثبيت خطوة بخطوة</h2>
   <ol class="steps">
-    <li><b>نزّل الملف.</b> دوس «نزّل التطبيق» فوق. حجمه حوالي 11 ميجا، وبينزل في التنزيلات باسم <code>blomeo-1.0-test.38-377.apk</code>.</li>
+    <li><b>نزّل الملف.</b> دوس «نزّل التطبيق» فوق. حجمه حوالي <span data-fill="sizeMb">11</span> ميجا، وبينزل في التنزيلات باسم <code data-fill="fileName">blomeo.apk</code>.</li>
     <li><b>افتح الملف.</b> من إشعار التنزيل، أو من مدير الملفات ← Downloads. لو المتصفح قال إنه مش عارف يفتحه، اختار «فتح بـ» ← مدير الملفات.</li>
     <li><b>اسمح بالتثبيت.</b> لو ظهرت رسالة إن التثبيت من مصدر غير معروف، اسمح مرة واحدة — التفاصيل تحت.</li>
     <li><b>اقرأ أي رسالة من Play Protect.</b> لو ظهر فحص أو تحذير أمني، اقرأ اللي بيقوله قبل ما تكمّل — التفاصيل تحت.</li>
@@ -183,7 +184,7 @@
     <summary>لو التثبيت فشل — الأسباب الشائعة وحل كل واحد</summary>
     <div class="body">
       <ul>
-        <li><b>مساحة مش كافية:</b> الملف حوالي 11 ميجا، وبعد التثبيت بياخد حوالي 40 ميجا. سيب 100 ميجا فاضية على الأقل.</li>
+        <li><b>مساحة مش كافية:</b> الملف حوالي <span data-fill="sizeMb">11</span> ميجا، وبعد التثبيت بياخد حوالي 40 ميجا. سيب 100 ميجا فاضية على الأقل.</li>
         <li><b>«لم يتم تثبيت التطبيق» من غير سبب:</b> غالبًا مساحة، أو نسخة قديمة متعارضة. شوف البند اللي بعده.</li>
         <li><b>عندك نسخة أقدم متثبتة:</b> عادي، التثبيت بيتم فوقها وبياناتك بتفضل زي ما هي. لو الرسالة بتقول إن اللي عندك أحدث، يبقى الملف اللي نزّلته أقدم من نسختك — سيبه، واستنى النسخة الأحدث من نفس اللينك.</li>
         <li><b>التحميل وقف في النص:</b> قارن حجم الملف باللي مكتوب فوق. لو أصغر، امسحه ونزّله تاني على واي فاي.</li>
@@ -199,15 +200,16 @@
     <summary>تتأكد إن الملف هو الملف — من غير ما تاخد كلامنا</summary>
     <div class="body">
       <p>كل ملف APK ليه بصمة (SHA-256) بتتغير لو اتغيّر فيه بايت واحد. دي بصمة الملف اللي اللينك ده بيدّيه دلوقتي:</p>
-      <div class="hash">c820ce9f64b38b42eaa1b4e90e6eb947ace633f8c7e32a3b12bdc004f13f0444</div>
+      <div class="hash ok" hidden data-fill="sha256">—</div>
+      <p class="fallback">مقدرناش نقرا بيانات النسخة من الصفحة دلوقتي، فمش هنكتب بصمة يمكن تكون قديمة. بصمة الملف اللي بينزّل موجودة في <a href="https://github.com/wahdlyallh-cloud/blomeo-apk/releases/latest">صفحة الإصدارات</a>.</p>
       <p>لو نزّلته على كمبيوتر، اتأكد بنفسك:</p>
       <ul>
-        <li>ويندوز: <code>certutil -hashfile blomeo-1.0-test.38-377.apk SHA256</code></li>
-        <li>ماك: <code>shasum -a 256 blomeo-1.0-test.38-377.apk</code></li>
-        <li>لينكس: <code>sha256sum blomeo-1.0-test.38-377.apk</code></li>
+        <li>ويندوز: <code>certutil -hashfile <span data-fill="fileName">blomeo.apk</span> SHA256</code></li>
+        <li>ماك: <code>shasum -a 256 <span data-fill="fileName">blomeo.apk</span></code></li>
+        <li>لينكس: <code>sha256sum <span data-fill="fileName">blomeo.apk</span></code></li>
       </ul>
       <p>على الموبايل نفسه مفيش أداة مدمجة بتحسب البصمة، فمحتاج تطبيق تيرمنال (زي Termux). أغلب الناس مش هتعمل ده، وده مقبول: اللي هيعمله هيطلع نفس البصمة.</p>
-      <p>حاجات أسهل تتأكد منها بعد التثبيت: اسم الحزمة <code>com.hayatai.app</code> في «معلومات التطبيق»، ورقم البناء في الإعدادات ← التحديثات لازم يطابق اللي مكتوب فوق (بناء 377).</p>
+      <p>حاجات أسهل تتأكد منها بعد التثبيت: اسم الحزمة <code>com.hayatai.app</code> في «معلومات التطبيق»، ورقم البناء في الإعدادات ← التحديثات لازم يطابق اللي مكتوب فوق<span class="ok" hidden> (بناء <span data-fill="versionCode">—</span>)</span>.</p>
     </div>
   </details>
 
@@ -297,5 +299,50 @@
   </footer>
 
 </div>
+  <script>
+  (function () {
+    var CONSTANT = 'https://github.com/wahdlyallh-cloud/blomeo-apk/releases/latest/download/blomeo.apk';
+    var params = new URLSearchParams(location.search);
+    var src = params.get('manifest') || document.documentElement.getAttribute('data-manifest') || 'blomeo.json';
+    function state(v) { document.documentElement.setAttribute('data-manifest-state', v); }
+    function noNumbers() {
+      document.querySelectorAll('.fallback').forEach(function (e) { e.hidden = false; });
+      document.querySelectorAll('.ok').forEach(function (e) { e.hidden = true; });
+      state('failed');
+    }
+    fetch(src, { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (m) {
+        ['versionName', 'versionCode', 'sizeBytes', 'sha256', 'apkUrl'].forEach(function (k) {
+          if (m[k] === undefined || m[k] === null || m[k] === '') throw new Error('missing ' + k);
+        });
+        if (!/^[0-9a-fA-F]{64}$/.test(String(m.sha256))) throw new Error('bad sha256');
+        if (!/^https:\/\//.test(String(m.apkUrl))) throw new Error('bad apkUrl');
+        if (!(Number(m.sizeBytes) > 0)) throw new Error('bad size');
+        var target = m.constantApkUrl ? String(m.constantApkUrl) : String(m.apkUrl);
+        if (m.constantApkUrl && m.constantApkUrl !== CONSTANT) throw new Error('manifest names another constant address');
+        if (!m.constantApkUrl && m.apkUrl !== CONSTANT) throw new Error('manifest describes another file');
+        if (target !== CONSTANT) throw new Error('button target mismatch');
+        var name = decodeURIComponent(String(m.apkUrl).split('/').pop().split('?')[0]);
+        var vals = {
+          versionName: String(m.versionName),
+          versionCode: String(m.versionCode),
+          sizeMb: String(Math.round(Number(m.sizeBytes) / 1048576)),
+          sha256: String(m.sha256).toLowerCase(),
+          fileName: name || 'blomeo.apk'
+        };
+        document.querySelectorAll('[data-fill]').forEach(function (e) {
+          var v = vals[e.getAttribute('data-fill')];
+          if (v !== undefined) e.textContent = v;
+        });
+        var dl = document.getElementById('dl');
+        if (dl) dl.setAttribute('href', target);
+        document.querySelectorAll('.ok').forEach(function (e) { e.hidden = false; });
+        document.querySelectorAll('.fallback').forEach(function (e) { e.hidden = true; });
+        state('ok');
+      })
+      .catch(noNumbers);
+  })();
+  </script>
 </body>
 </html>
