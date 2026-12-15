@@ -1,10 +1,10 @@
 {
-  "versionName": "1.0-test.48",
-  "versionCode": 387,
-  "sizeBytes": 11910664,
-  "sha256": "243f3b5ee8f518e8740cce6780802ce8d29a10518abd455564cb89b7c207deae",
-  "apkUrl": "https://github.com/wahdlyallh-cloud/blomeo-apk/releases/download/v1.0-test.48/blomeo-1.0-test.48-387.apk",
+  "versionName": "1.0-test.49",
+  "versionCode": 388,
+  "sizeBytes": 11912516,
+  "sha256": "14de397ffbc0d45e2f6c6b256bd14c6897966f6960141148818e7cb4ba00b6c5",
+  "apkUrl": "https://github.com/wahdlyallh-cloud/blomeo-apk/releases/download/v1.0-test.49/blomeo-1.0-test.49-388.apk",
   "constantApkUrl": "https://github.com/wahdlyallh-cloud/blomeo-apk/releases/latest/download/blomeo.apk",
   "manifestUrl": "https://wahdlyallh-cloud.github.io/bloomeo-downloads/blomeo.json",
-  "publishedAt": "2026-12-15T11:11:45.774Z"
+  "publishedAt": "2026-12-15T13:19:54.084Z"
 }
